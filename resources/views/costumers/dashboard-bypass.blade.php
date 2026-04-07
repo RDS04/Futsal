@@ -213,11 +213,15 @@
                         <div class="space-y-4">
                             <div class="flex items-center gap-3">
                                 <div class="w-6 h-6 bg-green-500 rounded"></div>
-                                <p class="text-gray-700">Lapangan Kosong</p>
+                                <p class="text-gray-700 font-medium">Lapangan Kosong</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 bg-yellow-400 rounded"></div>
+                                <p class="text-gray-700 font-medium">Lapangan Sebagian Dipakai </p>
                             </div>
                             <div class="flex items-center gap-3">
                                 <div class="w-6 h-6 bg-red-500 rounded"></div>
-                                <p class="text-gray-700">Lapangan Terpakai</p>
+                                <p class="text-gray-700 font-medium">Lapangan Penuh </p>
                             </div>
                         </div>
 

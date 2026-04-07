@@ -4,6 +4,47 @@ let currentYear = new Date().getFullYear();
 // ✅ Konversi booking data menjadi format untuk kalender
 let scheduleData = {};
 
+// ✅ Jam operasional lapangan (7 jam: 08:00 - 15:00)
+const OPERATING_HOURS = 7; // Ganti sesuai dengan jam operasional lapangan Anda
+
+// ✅ Function untuk hitung kapasitas lapangan per hari
+function calculateOccupancyPercentage(dateKey) {
+    if (!scheduleData[dateKey] || scheduleData[dateKey].length === 0) {
+        return 0; // Kosong
+    }
+
+    // Hitung total jam yang terpakai
+    let totalBookedHours = 0;
+    const bookedSlots = {};
+
+    scheduleData[dateKey].forEach(booking => {
+        // Ekstrak jam dari format HH:MM
+        const startHour = parseInt(booking.jam_mulai.split(':')[0]);
+        const endHour = parseInt(booking.jam_selesai.split(':')[0]);
+        
+        // Mark jam yang dipakai
+        for (let hour = startHour; hour < endHour; hour++) {
+            bookedSlots[hour] = true;
+        }
+    });
+
+    totalBookedHours = Object.keys(bookedSlots).length;
+    const occupancyPercent = (totalBookedHours / OPERATING_HOURS) * 100;
+
+    return occupancyPercent;
+}
+
+// ✅ Function untuk tentukan warna berdasarkan occupancy
+function getStatusColor(occupancyPercent) {
+    if (occupancyPercent === 0) {
+        return 'bg-green-500 hover:bg-green-600'; // Kosong
+    } else if (occupancyPercent >= 100) {
+        return 'bg-red-500 hover:bg-red-600'; // Penuh
+    } else {
+        return 'bg-yellow-400 hover:bg-yellow-500'; // Sebagian dipakai
+    }
+}
+
 // ✅ Function untuk load booking data dari API
 async function loadBookingData() {
     try {
@@ -83,12 +124,14 @@ function renderCalendar() {
         const formattedMonth = String(currentMonth + 1).padStart(2, '0');
         const dateKey = `${currentYear}-${formattedMonth}-${formattedDay}`;
         
-        const isBooked = scheduleData[dateKey] && scheduleData[dateKey].length > 0;
-        const bgColor = isBooked ? 'bg-red-400 hover:bg-red-500' : 'bg-green-400 hover:bg-green-500';
+        // Hitung persentase occupancy
+        const occupancyPercent = calculateOccupancyPercentage(dateKey);
+        const bgColor = getStatusColor(occupancyPercent);
 
         calendarGrid.innerHTML += `
                         <button onclick="showDateDetail('${dateKey}')" 
-                            class="p-3 rounded text-white font-semibold ${bgColor} transition cursor-pointer">
+                            class="p-3 rounded text-white font-semibold ${bgColor} transition cursor-pointer"
+                            title="${occupancyPercent.toFixed(0)}% terpakai">
                             ${day}
                         </button>
                     `;
