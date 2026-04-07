@@ -26,10 +26,33 @@
             background-color: #0ea5e9;
             color: white;
         }
+        .page-logo-bg {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 700px;
+        height: 700px;
+        opacity: 0.18;
+        background-image: url('{{ asset("static/img/logo-remov.png") }}');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .page-logo-gradient {
+        position: fixed;
+        top: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0) 0%, rgba(249, 250, 251, 0.25) 100%);
+    }
     </style>
     </head>
-
-    <body class="bg-gray-50 font-sans">
+    <div class="page-logo-bg"></div>
+    <div class="page-logo-gradient"></div>
+    <body class=" bg-gray-50 font-sans">
+        
         <nav
             class="bg-gradient-to-r from-gray-800 to-gray-900 p-4 sticky top-0 z-50 shadow-md flex justify-between items-center text-white">
             <div class="flex items-center gap-2">

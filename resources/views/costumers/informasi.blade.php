@@ -43,6 +43,27 @@
             width: 900px;
 
         }
+         .page-logo-bg {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 700px;
+        height: 700px;
+        opacity: 0.18;
+        background-image: url('{{ asset("static/img/logo-remov.png") }}');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .page-logo-gradient {
+        position: fixed;
+        top: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0) 0%, rgba(249, 250, 251, 0.25) 100%);
+    }
     </style>
 
 </head>
@@ -78,6 +99,8 @@
 
     <!-- HERO SECTION -->
     <section class="relative min-h-screen flex items-center">
+    <div class="page-logo-bg"></div>
+    <div class="page-logo-gradient"></div>
 
         <!-- Background Image -->
         <div class="absolute inset-0">
