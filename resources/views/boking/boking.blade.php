@@ -1,10 +1,127 @@
 @extends('layout.layout')
 @section("content")
 
-<div class="min-h-screen bg-gray-50 py-5 px-5">
+<style>
+    .page-logo-bg {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 700px;
+        height: 700px;
+        opacity: 0.18;
+        background-image: url('{{ asset("static/img/logo.png") }}');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .page-logo-gradient {
+        position: fixed;
+        top: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0) 0%, rgba(249, 250, 251, 0.25) 100%);
+    }
+
+    .content-wrapper {
+        position: relative;
+        z-index: 10;
+    }
+
+    .calendar-card-premium {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(248, 249, 255, 0.85) 100%);
+        border-radius: 16px;
+        border: 2px solid rgba(99, 102, 241, 0.1);
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.08);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(8px);
+    }
+
+    .calendar-card-premium:hover {
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.12);
+        border-color: rgba(99, 102, 241, 0.2);
+        transform: translateY(-3px);
+    }
+
+    .calendar-header-gradient {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        color: white;
+        padding: 0.5rem 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    .calendar-header-gradient h2 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .calendar-nav-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .calendar-nav-button {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .calendar-nav-button:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-1px);
+    }
+
+    .calendar-content {
+        padding: 0.5rem;
+    }
+
+    .calendar-month-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6366f1;
+        text-align: center;
+        margin-bottom: 0.25rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .calendar-time-wrapper {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+        .calendar-time-wrapper {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="page-logo-bg"></div>
+<div class="page-logo-gradient"></div>
+
+<div class=" page-logo-gradient min-h-screen bg-gray-50 py-5 px-5 content-wrapper">
     <div class="max-w-7xl mx-auto">
         <!-- Header -->
-        <div class="text-center mb-12">
+        <div class="text-center mb-12 py-10">
             <h1 class="text-5xl font-bold text-gray-900 mb-2 tracking-tight">Pesan Lapangan Futsal</h1>
             <p class="text-lg text-gray-600 font-normal">Pilih lapangan terbaik dan pesan dengan mudah</p>
         </div>
@@ -47,18 +164,18 @@
             @csrf
 
             <!-- Main Grid Layout -->
-            <div class="grid grid-cols-1 lg:grid-cols-4 gap-7 mb-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
                 
                 <!-- Form Section - 1 Column -->
-                <div class="lg:col-span-1 bg-white rounded-xl p-8 shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-6 pb-4 border-b-2 border-gray-100 flex items-center gap-2.5">
-                        Detail Pemesanan
+                <div class="bg-white/80 rounded-xl p-6 shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300 h-fit backdrop-blur-sm">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4 pb-3 border-b-2 border-gray-100 flex items-center gap-2.5">
+                        📋 Detail Pemesanan
                     </h2>
 
                     <!-- Region Info -->
-                    <div class="mb-5 p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
-                        <p class="text-sm text-gray-600 font-medium">Region Pemesanan</p>
-                        <p class="text-lg font-bold text-blue-600 capitalize">
+                    <div class="mb-4 p-3 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                        <p class="text-xs text-gray-600 font-medium">Region Pemesanan</p>
+                        <p class="text-base font-bold text-blue-600 capitalize mt-1">
                             @if($region === 'bypass')
                                 Bypass
                             @elseif($region === 'ulakkarang')
@@ -70,23 +187,23 @@
                     </div>
 
                     <!-- Nama Pemesan -->
-                    <div class="mb-5">
-                        <label for="nama" class="block mb-2 text-gray-900 font-semibold text-sm">Nama Pemesan</label>
+                    <div class="mb-4">
+                        <label for="nama" class="block mb-1.5 text-gray-900 font-semibold text-sm">Nama Pemesan</label>
                         <input type="text" id="nama" name="nama" 
                             value="{{ Auth::check() ? Auth::user()->name : old('nama') }}"
                             placeholder="Masukkan nama lengkap Anda"
-                            class="w-full px-3.5 py-2.5 border-2 border-gray-300 rounded-lg text-base transition-all duration-200 bg-gray-50 focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
+                            class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm transition-all duration-200 bg-gray-50 focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
                             required>
-                        <div class="bg-blue-50 border-l-4 border-blue-600 px-3 py-2 rounded text-xs text-blue-900 font-medium mt-1.5">
+                        <div class="bg-blue-50 border-l-4 border-blue-600 px-2.5 py-1.5 rounded text-xs text-blue-900 font-medium mt-1">
                             ✓ Nama akan ditampilkan pada booking
                         </div>
                     </div>
 
                     <!-- Pilih Lapangan -->
-                    <div class="mb-5">
-                        <label for="lapangan_id" class="block mb-2 text-gray-900 font-semibold text-sm">Pilih Lapangan</label>
+                    <div class="mb-4">
+                        <label for="lapangan_id" class="block mb-1.5 text-gray-900 font-semibold text-sm">Pilih Lapangan</label>
                         <select id="lapangan_id" name="lapangan_id" 
-                            class="w-full px-3.5 py-2.5 border-2 border-gray-300 rounded-lg text-base transition-all duration-200 bg-gray-50 focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
+                            class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm transition-all duration-200 bg-gray-50 focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
                             required onchange="handleLapanganChange()">
                             <option value="">-- Pilih Lapangan --</option>
                             @foreach($lapangan as $item)
@@ -96,7 +213,7 @@
                                 </option>
                             @endforeach
                         </select>
-                        <div class="bg-blue-50 border-l-4 border-blue-600 px-3 py-2 rounded text-xs text-blue-900 font-medium mt-1.5">
+                        <div class="bg-blue-50 border-l-4 border-blue-600 px-2.5 py-1.5 rounded text-xs text-blue-900 font-medium mt-1">
                             Harga per jam sudah termasuk pajak
                         </div>
                     </div>
@@ -107,76 +224,74 @@
                     <input type="hidden" id="tanggal" name="tanggal" required>
 
                     <!-- Jam Mulai & Selesai -->
-                    <div class="grid grid-cols-2 gap-3 mb-5">
+                    <div class="grid grid-cols-2 gap-2 mb-4">
                         <div>
-                            <label for="jam_mulai" class="block mb-2 text-gray-900 font-semibold text-sm">Jam Mulai</label>
+                            <label for="jam_mulai" class="block mb-1.5 text-gray-900 font-semibold text-sm">Jam Mulai</label>
                             <input type="time" id="jam_mulai" name="jam_mulai" readonly
-                                class="w-full px-3.5 py-2.5 border-2 border-gray-300 rounded-lg text-base transition-all duration-200 bg-gray-50 focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
+                                class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm transition-all duration-200 bg-gray-50 focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
                                 required>
                         </div>
                         <div>
-                            <label for="jam_selesai" class="block mb-2 text-gray-900 font-semibold text-sm">Jam Selesai</label>
+                            <label for="jam_selesai" class="block mb-1.5 text-gray-900 font-semibold text-sm">Jam Selesai</label>
                             <input type="time" id="jam_selesai" name="jam_selesai" readonly
-                                class="w-full px-3.5 py-2.5 border-2 border-gray-300 rounded-lg text-base transition-all duration-200 bg-gray-50 focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
+                                class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm transition-all duration-200 bg-gray-50 focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
                                 required>
                         </div>
                     </div>
 
                     <!-- Catatan -->
                     <div class="mb-0">
-                        <label for="catatan" class="block mb-2 text-gray-900 font-semibold text-sm">Catatan Tambahan (Opsional)</label>
+                        <label for="catatan" class="block mb-1.5 text-gray-900 font-semibold text-sm">Catatan (Opsional)</label>
                         <textarea id="catatan" name="catatan" 
                             placeholder="Contoh: butuh kursi tambahan, ada acara khusus, dll"
-                            class="w-full px-3.5 py-2.5 border-2 border-gray-300 rounded-lg text-base transition-all duration-200 bg-gray-50 focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none resize-none"
-                            rows="4"></textarea>
-                        <div class="bg-blue-50 border-l-4 border-blue-600 px-3 py-2 rounded text-xs text-blue-900 font-medium mt-1.5">
+                            class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm transition-all duration-200 bg-gray-50 focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none resize-none"
+                            rows="3"></textarea>
+                        <div class="bg-blue-50 border-l-4 border-blue-600 px-2.5 py-1.5 rounded text-xs text-blue-900 font-medium mt-1">
                             Catatan akan membantu kami melayani Anda lebih baik
                         </div>
                     </div>
                 </div>
 
-                <!-- Calendar & Time Slots Section - 3 Columns -->
-                <div class="lg:col-span-3 space-y-7">
-                    
-                    <!-- Calendar Card -->
-                    <div class="bg-white rounded-xl p-8 shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-6 pb-4 border-b-2 border-gray-100 flex items-center gap-2.5">
-                            Pilih Tanggal
-                        </h2>
-
-                        <div class="flex justify-between items-center mb-6 gap-3">
-                            <h3 class="text-base font-semibold text-gray-900 mr-auto">Pilih Tanggal Pemesanan</h3>
-                            <div class="flex gap-2">
-                                <button type="button" onclick="previousMonth()"
-                                    class="px-3.5 py-2 bg-gray-100 text-gray-900 border-2 border-gray-300 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200 hover:bg-gray-200 hover:border-blue-600 hover:text-blue-600">
-                                    ← Sebelumnya
-                                </button>
-                                <button type="button" onclick="nextMonth()"
-                                    class="px-3.5 py-2 bg-gray-100 text-gray-900 border-2 border-gray-300 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200 hover:bg-gray-200 hover:border-blue-600 hover:text-blue-600">
-                                    Selanjutnya →
-                                </button>
+                <!-- Calendar & Time Slots Section - 1 Column -->
+                <div class="lg:col-span-1">
+                    <div class="calendar-time-wrapper">
+                        
+                        <!-- Calendar Card -->
+                        <div class="calendar-card-premium">
+                            <div class="calendar-header-gradient">
+                                <h2 style="margin: 0; font-size: 0.85rem;">📅 Pilih Tanggal</h2>
+                                <div class="calendar-nav-buttons">
+                                    <button type="button" onclick="previousMonth()" class="calendar-nav-button" style="padding: 0.3rem 0.6rem; font-size: 0.7rem;">
+                                        ← Prev
+                                    </button>
+                                    <button type="button" onclick="nextMonth()" class="calendar-nav-button" style="padding: 0.3rem 0.6rem; font-size: 0.7rem;">
+                                        Next →
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="calendar-content">
+                                <div class="calendar-month-title" id="monthTitle">Januari 2025</div>
+                                <div id="calendarContainer">
+                                    <div class="text-center py-2 text-gray-400 text-xs">Memuat kalender...</div>
+                                </div>
                             </div>
                         </div>
 
-                        <div id="calendarContainer">
-                            <div class="text-center py-6 text-gray-400 text-sm">Memuat kalender...</div>
+                        <!-- Time Slots Card -->
+                        <div class="bg-white/80 rounded-xl p-4 shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300 hidden backdrop-blur-md" id="timeSlotsFullSection">
+                            <h2 class="text-sm font-semibold text-gray-900 mb-3 pb-2 border-b-2 border-gray-100 flex items-center gap-2">
+                                ⏰ Pilih Waktu
+                            </h2>
+
+                            <div class="mt-3 pt-3 border-t-2 border-gray-100">
+                                <div class="text-gray-900 font-semibold mb-2 text-xs flex items-center gap-2">Jam Mulai Pemesanan</div>
+                                <div class="loading active text-center py-2 text-blue-600 text-xs font-medium" id="timeSlotsLoading">Memuat jam tersedia...</div>
+                                <div id="timeSlotsContainer"></div>
+                                <div id="timeRangeInfo"></div>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- Time Slots Card -->
-                    <div class="bg-white rounded-xl p-8 shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300 hidden" id="timeSlotsFullSection">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-6 pb-4 border-b-2 border-gray-100 flex items-center gap-2.5">
-                            Pilih Waktu
-                        </h2>
-
-                        <div class="mt-7 pt-6 border-t-2 border-gray-100">
-                            <div class="text-gray-900 font-semibold mb-4 text-base flex items-center gap-2">Jam Mulai Pemesanan</div>
-                            <div class="loading active text-center py-6 text-blue-600 text-sm font-medium" id="timeSlotsLoading">Memuat jam tersedia...</div>
-                            <div id="timeSlotsContainer"></div>
-                            <div id="timeRangeInfo"></div>
-                        </div>
-                    </div>
-
                 </div>
 
             </div>
@@ -246,9 +361,9 @@
         .loading {
             display: none;
             text-align: center;
-            padding: 24px;
+            padding: 12px;
             color: #1a73e8;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 500;
         }
 
@@ -263,8 +378,8 @@
             border: 2.5px solid #e8e8e8;
             border-top-color: #1a73e8;
             border-radius: 50%;
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             margin-left: 8px;
             vertical-align: middle;
         }
@@ -272,18 +387,18 @@
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
+            gap: 2px;
             margin-bottom: 0;
         }
 
         .calendar-day-header {
             text-align: center;
-            font-weight: 600;
-            color: #666;
-            padding: 10px 0;
-            font-size: 0.85rem;
+            font-weight: 700;
+            color: #8b5cf6;
+            padding: 3px 0;
+            font-size: 0.6rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
         }
 
         .calendar-day {
@@ -291,67 +406,97 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 6px;
+            border-radius: 5px;
             cursor: pointer;
-            border: 1.5px solid #e8e8e8;
+            border: 1.5px solid #e5e7eb;
             font-weight: 600;
-            transition: all 0.2s ease;
-            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-size: 0.65rem;
             background: white;
             color: #1a1a1a;
+            position: relative;
+            padding: 1px;
         }
 
         .calendar-day:hover:not(.other-month):not(.booked) {
-            border-color: #1a73e8;
-            background: #f0f7ff;
+            border-color: #6366f1;
+            background: #f3e8ff;
+            transform: scale(0.95);
         }
 
         .calendar-day.other-month {
-            color: #ccc;
+            color: #d1d5db;
             cursor: default;
-            background: #f9f9f9;
+            background: #f9fafb;
             border-color: #f0f0f0;
         }
 
         .calendar-day.booked {
-            background: #fef2f2;
-            color: #c41c3b;
-            border-color: #fdc2c7;
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #b91c1c;
+            border-color: #fca5a5;
             cursor: not-allowed;
-            font-weight: 600;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.1);
         }
 
         .calendar-day.selected {
-            background: #1a73e8;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
             color: white;
-            border-color: #1a73e8;
-            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+            border-color: #6366f1;
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3);
+            transform: scale(1.08);
         }
 
         .calendar-day.today {
-            background: #e8f5e9;
-            border-color: #4caf50;
-            color: #2e7d32;
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border-color: #86efac;
+            color: #166534;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.15);
         }
 
         .time-slots-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        #timeSlotsContainer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            #timeSlotsContainer {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            #timeSlotsContainer {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         .time-slot {
-            padding: 10px 8px;
+            padding: 8px 6px;
             border: 1.5px solid #e0e0e0;
             border-radius: 6px;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s ease;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 600;
             background: white;
             color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
         }
 
         .time-slot:hover:not(.unavailable) {
@@ -387,19 +532,19 @@
         }
 
         #timeRangeInfo {
-            background: #e8f5e9;
-            border-left: 4px solid #4caf50;
-            padding: 12px 14px;
-            border-radius: 6px;
-            color: #2e7d32;
-            font-size: 0.95rem;
+            background: #dcfce7;
+            border-left: 3px solid #22c55e;
+            padding: 8px 10px;
+            border-radius: 4px;
+            color: #166534;
+            font-size: 0.8rem;
             font-weight: 500;
-            margin-top: 16px;
+            margin-top: 8px;
         }
 
         #timeRangeInfo em {
-            color: #666;
-            font-size: 0.9rem;
+            color: #555;
+            font-size: 0.75rem;
         }
     `;
     document.head.appendChild(style);
@@ -464,13 +609,15 @@
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
         
+        // Update month title di header
+        document.getElementById('monthTitle').textContent = `${monthNames[month]} ${year}`;
+        
         const firstDay = new Date(year, month, 1);
         const lastDay = new Date(year, month + 1, 0);
         const daysInMonth = lastDay.getDate();
         const startingDayOfWeek = firstDay.getDay();
 
-        let html = `<h3 class="mb-3.75 text-gray-900 font-semibold">${monthNames[month]} ${year}</h3>`;
-        html += '<div class="calendar-grid">';
+        let html = '<div class="calendar-grid">';
         
         // Day headers
         const dayHeaders = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];

@@ -26,6 +26,7 @@
             background-color: #0ea5e9;
             color: white;
         }
+        
     </style>
     </head>
 
@@ -36,7 +37,6 @@
                 <img src="{{ asset('static/img/logo.png') }}" alt="Logo" class="w-12 h-12 rounded-full">
                 <span class="font-semibold text-lg">Futsal Booking</span>
             </div>
-
             <ul class="flex space-x-8">
                 <li><a href="#" class="text-gray-300 hover:text-blue-400">Beranda</a></li>
                 <li><a href="#scheduleSection" class="text-gray-300 hover:text-blue-400">Jadwal</a></li>

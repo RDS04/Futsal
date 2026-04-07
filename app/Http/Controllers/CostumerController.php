@@ -44,7 +44,7 @@ class CostumerController extends Controller
         // Event yang belum selesai, urutkan berdasarkan tanggal_mulai terbaru
         $event = Event::where('region', $region)
             ->whereIn('status', ['akan_datang', 'berlangsung'])
-            ->select('id', 'judul', 'tanggal_mulai', 'tanggal_selesai', 'deskripsi', 'gambar', 'status', 'region', 'link')
+            ->select('id', 'judul', 'tanggal_mulai', 'tanggal_selesai', 'deskripsi','link', 'gambar', 'status', 'region')
             ->orderBy('tanggal_mulai', 'desc')
             ->get();
 

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->enum('status', ['akan_datang', 'berlangsung', 'selesai'])->default('akan_datang');
             $table->enum('region', ['bypass', 'ulakkarang', 'batusangkar'])->default('bypass');
             $table->text('deskripsi');
+            $table->string('link')->nullable();
             $table->string('gambar');
             $table->timestamps();
         });
